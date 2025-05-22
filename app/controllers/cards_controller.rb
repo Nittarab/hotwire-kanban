@@ -13,6 +13,7 @@ class CardsController < ApplicationController
       else
         @card = service.card
         format.html { render :new, status: :unprocessable_entity }
+        format.turbo_stream
       end
     end
   end
@@ -41,6 +42,7 @@ class CardsController < ApplicationController
 
     respond_to do |format|
       format.html { redirect_to board_url(board), notice: "Card was successfully destroyed." }
+      format.turbo_stream # { render turbo_stream: turbo_stream.remove(@card) } TODO This work 
     end
   end
 
